@@ -187,7 +187,6 @@ const VirtualStagingSlider = () => {
 
 function App() {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [showBackToTop, setShowBackToTop] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeFAQ, setActiveFAQ] = useState(null)
   const [formData, setFormData] = useState({
@@ -207,7 +206,6 @@ function App() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 100)
-      setShowBackToTop(window.scrollY > 500)
     }
 
     window.addEventListener('scroll', handleScroll)
@@ -1347,6 +1345,7 @@ function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            className="text-center"
           >
             <h2 className="section-title">Strategic Financials</h2>
           </motion.div>
@@ -2109,9 +2108,10 @@ function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            className="text-center"
           >
             <h2 className="section-title text-white">Why Work With Me?</h2>
-            <p className="section-subtitle text-gray-300 mb-12">
+            <p className="section-subtitle text-gray-300 mb-12 mx-auto">
               When you work with me, you're working with a real estate consultant at Compass who started by renovating investment properties and learned the ins and outs of buying and selling through hands-on experience. Born and raised in Plantation, Florida, I specialize in South Florida real estate.
             </p>
           </motion.div>
@@ -2237,20 +2237,6 @@ function App() {
         </motion.button>
       )}
 
-      {/* BACK TO TOP BUTTON */}
-      {showBackToTop && (
-        <motion.button
-          onClick={scrollToTop}
-          className="fixed bottom-8 left-8 bg-transparent border-none shadow-lg flex items-center justify-center text-primary hover:text-primary-light transition-colors z-50 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2 p-0"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.2 }}
-          whileTap={{ scale: 0.9 }}
-          aria-label="Scroll to top"
-        >
-          <ArrowUp size={48} strokeWidth={2.5} />
-        </motion.button>
-      )}
     </div>
   )
 }
