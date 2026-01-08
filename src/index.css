@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth text-gray-100 bg-black;
+    @apply overflow-x-hidden;
+  }
+
+  body {
+    @apply font-sans antialiased text-gray-100 bg-black;
+    @apply leading-relaxed;
+    @apply overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold tracking-tight text-white;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+
+  /* Swiss Design / Bento Grid Utilities */
+  
+  /* Cards - Enhanced with Glassmorphism - Dark Theme */
+  .card-bento {
+    @apply bg-gray-900 border border-gray-800 relative overflow-hidden;
+    @apply transition-all duration-300 ease-out;
+    @apply shadow-pink-sm hover:shadow-pink-md;
+  }
+  
+  .card-bento:hover {
+    @apply border-secondary scale-[1.02];
+    @apply shadow-pink-lg;
+  }
+  
+  .card-index {
+    @apply absolute top-4 left-4 text-xs font-mono text-gray-400 tracking-widest;
+  }
+  
+  .card-arrow {
+    @apply absolute top-4 right-4 text-white opacity-0 transition-all duration-300;
+  }
+  
+  .card-bento:hover .card-arrow {
+    @apply opacity-100 translate-x-1 -translate-y-1;
+  }
+
+  /* Buttons - Enhanced with Burgundy Glow - Mobile Responsive */
+  .btn-pill {
+    @apply px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold transition-all duration-300;
+    @apply flex items-center justify-center gap-2;
+    @apply text-xs sm:text-sm uppercase tracking-wider;
+    @apply min-h-[44px] sm:min-h-[48px];
+    @apply touch-manipulation;
+  }
+
+  .btn-primary {
+    @apply bg-secondary text-white hover:bg-secondary-hover;
+    @apply shadow-pink-lg hover:shadow-pink-xl;
+    @apply hover:scale-105 transform;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-800 text-white border border-gray-700;
+    @apply hover:border-secondary hover:bg-gray-700;
+    @apply shadow-pink-sm hover:shadow-pink-md;
+  }
+  
+  /* Section Styles - Mobile Responsive - Dark Theme */
+  .section-title {
+    @apply font-display font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl;
+    @apply text-white mb-4 sm:mb-6 md:mb-8 tracking-tighter leading-[0.9];
+  }
+
+  .section-subtitle {
+    @apply text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed font-normal;
+    @apply px-4 sm:px-0;
+  }
+
+  /* Glassmorphism Utilities - Dark Theme */
+  .glass {
+    @apply backdrop-blur-xl bg-gray-900/80 border border-gray-700/30;
+    @apply shadow-pink-lg;
+  }
+  
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-gray-900/90 border border-gray-700/40;
+    @apply shadow-pink-xl;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-lg bg-gray-800/40 border border-gray-700/30;
+    @apply shadow-pink-lg;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/60 border border-gray-700/20;
+    @apply shadow-pink-xl;
+  }
+
+  /* Navigation - Apple Style Glassmorphism - Dark Theme */
+  .sticky-nav {
+    @apply fixed top-0 left-0 right-0 z-40;
+    @apply backdrop-blur-xl bg-black/80 border-b border-gray-800/50;
+    @apply transition-all duration-500 ease-out;
+    @apply shadow-pink-sm;
+  }
+  
+  .sticky-nav.scrolled {
+    @apply bg-black/95 backdrop-blur-2xl;
+    @apply shadow-pink-md border-b border-gray-700/50;
+  }
+  
+  .nav-container {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+    @apply py-4;
+  }
+  
+  .nav-center-wrapper {
+    @apply flex items-center justify-between;
+  }
+  
+  .nav-logo {
+    @apply text-xl md:text-2xl font-bold text-white;
+    @apply transition-all duration-300;
+    @apply hover:text-secondary;
+  }
+  
+  .nav-logo.scrolled {
+    @apply text-lg md:text-xl;
+  }
+  
+  .nav-cta-desktop {
+    @apply hidden md:block;
+  }
+  
+  .nav-cta {
+    @apply px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-semibold;
+    @apply bg-secondary text-white text-sm sm:text-base;
+    @apply shadow-pink-md hover:shadow-pink-lg;
+    @apply transition-all duration-300;
+    @apply hover:scale-105;
+    @apply min-h-[40px] sm:min-h-[44px];
+    @apply touch-manipulation;
+  }
+  
+  .mobile-menu-toggle {
+    @apply md:hidden p-2 rounded-lg;
+    @apply text-white hover:bg-gray-800;
+    @apply transition-all duration-300;
+    @apply min-h-[44px] min-w-[44px];
+    @apply touch-manipulation;
+  }
+  
+  .mobile-menu-toggle.scrolled {
+    @apply text-gray-300;
+  }
+  
+  /* Sidebar Navigation - Slim & Sleek - Dark Theme */
+  .sidebar-nav {
+    @apply fixed left-0 top-0 bottom-0 z-30;
+    @apply w-16 md:w-20;
+    @apply backdrop-blur-xl bg-black/80 border-r border-gray-800/50;
+    @apply shadow-pink-lg;
+    @apply transition-all duration-500 ease-out;
+    @apply hidden lg:flex flex-col items-center;
+    @apply pt-24 pb-8;
+    @apply overflow-hidden;
+  }
+  
+  .sidebar-nav-item {
+    @apply w-12 h-12 md:w-14 md:h-14;
+    @apply rounded-xl;
+    @apply flex items-center justify-center;
+    @apply transition-all duration-300;
+    @apply mb-3;
+    @apply relative;
+  }
+  
+  .sidebar-nav-item.active {
+    @apply bg-secondary text-white;
+    @apply shadow-pink-md;
+    @apply scale-110;
+  }
+  
+  .sidebar-nav-item:not(.active) {
+    @apply text-gray-400 hover:text-secondary;
+    @apply hover:bg-gray-800/50;
+    @apply hover:shadow-pink-sm;
+  }
+  
+  .sidebar-nav-item:hover {
+    @apply scale-110;
+  }
+  
+  .sidebar-nav-tooltip {
+    @apply absolute left-full ml-3;
+    @apply px-3 py-1.5;
+    @apply bg-black/90 text-white text-xs font-semibold;
+    @apply rounded-lg;
+    @apply opacity-0 pointer-events-none;
+    @apply transition-all duration-300;
+    @apply whitespace-nowrap;
+    @apply shadow-pink-md;
+    @apply z-50;
+    @apply backdrop-blur-sm;
+    @apply translate-x-[-10px];
+  }
+  
+  .sidebar-nav-item:hover .sidebar-nav-tooltip {
+    @apply opacity-100;
+    @apply translate-x-0;
+  }
+  
+  .sidebar-nav-indicator {
+    @apply absolute left-0 top-1/2 -translate-y-1/2;
+    @apply w-1 h-8;
+    @apply bg-secondary rounded-r-full;
+    @apply opacity-0;
+    @apply transition-all duration-300;
+  }
+  
+  .sidebar-nav-item.active .sidebar-nav-indicator {
+    @apply opacity-100;
+  }
+
+  /* Floating CTA - Enhanced - Dark Theme */
+  .floating-cta {
+    @apply fixed bottom-8 right-8 z-50;
+    @apply bg-secondary text-white px-8 py-4 rounded-full font-bold;
+    @apply shadow-pink-xl hover:shadow-pink-2xl;
+    @apply hover:scale-105 transition-all duration-300;
+    @apply flex items-center gap-2 border border-secondary/30;
+    @apply backdrop-blur-sm;
+  }
+  
+  /* Hero Section Styles - Mobile Responsive - Dark Theme */
+  .hero {
+    @apply flex items-start;
+    @apply pt-20 sm:pt-24 pb-12 sm:pb-16 md:pb-20 lg:pb-32;
+    @apply bg-gradient-to-br from-black via-gray-900 to-black;
+  }
+  
+  .hero-content {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 lg:gap-16;
+    @apply items-start;
+  }
+  
+  .hero-text {
+    @apply space-y-4 sm:space-y-6;
+  }
+  
+  .hero-title {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black;
+    @apply tracking-tight leading-tight;
+    @apply text-white;
+  }
+  
+  .hero-image {
+    @apply relative;
+    @apply rounded-3xl overflow-hidden;
+    @apply shadow-pink-xl;
+    @apply transition-all duration-500;
+  }
+  
+  .hero-image:hover {
+    @apply shadow-pink-2xl scale-[1.02];
+  }
+  
+  .hero-image img {
+    @apply w-full h-full object-cover;
+    @apply transition-all duration-500;
+  }
+  
+  /* Scroll Animations */
+  .fade-up {
+    @apply opacity-0 translate-y-12 transition-all duration-700 ease-out;
+  }
+  
+  .fade-up.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  .scroll-fade-in {
+    @apply opacity-0 translate-y-8;
+    @apply transition-all duration-700 ease-out;
+  }
+  
+  .scroll-fade-in.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  .scroll-scale {
+    @apply opacity-0 scale-95;
+    @apply transition-all duration-700 ease-out;
+  }
+  
+  .scroll-scale.visible {
+    @apply opacity-100 scale-100;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+  
+  .animate-fade-in-scale {
+    animation: fadeInScale 0.7s ease-out forwards;
+  }
+  
+  /* Marquee - Dark Theme */
+  .marquee-container {
+    @apply overflow-hidden whitespace-nowrap py-6 border-y border-gray-800 bg-black;
+  }
+  
+  .marquee-content {
+    @apply inline-block animate-marquee;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  
+  /* Tooltip - Dark Theme */
+  .tooltip-trigger {
+    @apply border-b border-gray-600 cursor-help relative inline-block transition-colors hover:border-secondary;
+  }
+  
+  .tooltip-trigger::after {
+    content: attr(data-tooltip);
+    @apply absolute left-1/2 bottom-full mb-2 -translate-x-1/2 w-80 bg-gray-900 text-white text-sm p-4 rounded-lg shadow-pink-xl border border-gray-700;
+    @apply opacity-0 pointer-events-none transition-opacity z-50 font-normal leading-relaxed;
+  }
+  
+  .tooltip-trigger:hover::after {
+    @apply opacity-100;
+  }
+}
