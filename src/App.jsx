@@ -1959,9 +1959,10 @@ function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            className="text-center mb-12"
           >
             <h2 className="section-title">Frequently Asked Questions</h2>
-            <p className="section-subtitle">
+            <p className="section-subtitle mx-auto">
               Everything you need to know about selling your home in South Florida
             </p>
           </motion.div>
